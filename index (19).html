@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="استودیو رضا AI — پخش و دانلود آثار موسیقی مستقل">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="استودیو رضا AI">
+<meta property="og:description" content="آثار موسیقی · پخش آنلاین">
+<title>استودیو رضا AI | آثار موسیقی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{
+  --bg:#070b14; --navy:#0c1222; --card:rgba(16,22,36,.72);
+  --line:rgba(255,255,255,.1); --text:#eef2ff; --muted:#9aa6bf;
+  --gold:#d4af37; --gold2:#f0d78c; --violet:#8b5cf6; --cyan:#22d3ee;
+  --danger:#f87171; --ok:#34d399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif; color:var(--text);
+  background:var(--bg); min-height:100vh; overflow-x:hidden;
+  padding-bottom:96px;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,textarea,select{font:inherit}
+.wrap{width:min(1100px,calc(100% - 24px));margin:0 auto}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  background:rgba(7,11,20,.78); border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:.2px}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a, .nav-links button{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:8px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;
+}
+.nav-links a:hover, .nav-links button:hover{color:var(--text);border-color:var(--line)}
+.nav-links .admin-btn{border-color:rgba(212,175,55,.35);color:var(--gold2)}
+
+/* hero */
+.hero{
+  position:relative; min-height:min(78vh,620px);
+  display:flex; align-items:flex-end;
+  border-bottom:1px solid var(--line); overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:#0a1020 center/cover no-repeat;
+  transform:scale(1.02);
+}
+.hero-bg::after{
+  content:""; position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,11,20,.25) 0%, rgba(7,11,20,.55) 45%, rgba(7,11,20,.96) 100%),
+             linear-gradient(90deg,rgba(7,11,20,.7),transparent 55%);
+}
+.hero-content{position:relative;z-index:2;padding:40px 0 36px;width:min(1100px,calc(100% - 24px));margin:0 auto}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.15;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .tag{color:var(--muted);font-size:15px;max-width:520px;line-height:1.8;margin-bottom:18px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--text);cursor:pointer;font-weight:700;font-size:13.5px;
+  transition:filter .15s, transform .15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,#b8860b,#f0d78c);color:#1a1208;border:0}
+.btn-ghost{background:rgba(255,255,255,.06)}
+.btn-danger{border-color:rgba(248,113,113,.4);color:#fecaca}
+.eq{display:flex;align-items:flex-end;gap:4px;height:28px;margin-top:8px}
+.eq span{
+  width:4px;border-radius:4px;background:linear-gradient(180deg,var(--gold2),var(--violet));
+  animation:eq 1s ease-in-out infinite; opacity:.85;
+}
+.eq span:nth-child(1){height:30%;animation-delay:0s}
+.eq span:nth-child(2){height:60%;animation-delay:.1s}
+.eq span:nth-child(3){height:40%;animation-delay:.2s}
+.eq span:nth-child(4){height:80%;animation-delay:.3s}
+.eq span:nth-child(5){height:50%;animation-delay:.4s}
+.eq span:nth-child(6){height:70%;animation-delay:.15s}
+.eq span:nth-child(7){height:35%;animation-delay:.25s}
+.eq.paused span{animation:none;height:25%}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+
+section{padding:48px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-size:1.4rem;font-weight:800}
+.sec-head p{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  overflow:hidden; backdrop-filter:blur(12px);
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.35)}
+.card.playing{
+  border-color:rgba(212,175,55,.55);
+  box-shadow:0 0 0 1px rgba(212,175,55,.25), 0 12px 30px rgba(0,0,0,.25);
+}
+.cover{aspect-ratio:1;background:#121826;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover .play-fab{
+  position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;
+  border:0;background:linear-gradient(135deg,#b8860b,#f0d78c);color:#1a1208;
+  font-size:16px;cursor:pointer;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.card.playing .play-fab{background:linear-gradient(135deg,#8b5cf6,#22d3ee);color:#fff}
+.card-body{padding:14px}
+.card-body h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.meta{font-size:12px;color:var(--muted);line-height:1.7}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--text);border-radius:999px;padding:6px 10px;font-size:11.5px;cursor:pointer;font-weight:600;
+}
+.chip:hover{border-color:rgba(212,175,55,.4)}
+
+.featured{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center;
+  background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(212,175,55,.08));
+  border:1px solid var(--line);border-radius:22px;padding:18px;overflow:hidden;
+}
+@media(max-width:800px){.featured{grid-template-columns:1fr}}
+.featured img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;max-height:320px}
+.featured h3{font-size:1.35rem;margin:8px 0}
+.featured p{color:var(--muted);font-size:13.5px;line-height:1.8}
+
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:18px;align-items:center}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about .avatar{width:min(220px,70vw);aspect-ratio:1;border-radius:20px;object-fit:cover;border:1px solid var(--line)}
+.about p{color:var(--muted);line-height:1.9;font-size:14px}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gallery a{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#121826}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery a:hover img{transform:scale(1.05)}
+
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.socials a{
+  padding:10px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);font-size:13px;font-weight:600;
+}
+.contact form{display:grid;gap:10px;max-width:520px}
+.contact input,.contact textarea,.admin input,.admin textarea,.admin select,.modal input,.modal textarea,.modal select{
+  width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text);outline:none;
+}
+.contact textarea{min-height:110px;resize:vertical}
+.foot{
+  border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:12.5px;text-align:center;
+}
+
+/* mini player */
+.mini{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(10,14,24,.95); border-top:1px solid var(--line);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  padding:10px 12px; display:none;
+}
+.mini.show{display:block}
+.mini-in{width:min(1100px,100%);margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.mini-cover{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#1a2030}
+.mini-info{min-width:0}
+.mini-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-info span{font-size:11px;color:var(--muted)}
+.mini-controls{display:flex;align-items:center;gap:8px}
+.mini-controls button{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--text);cursor:pointer;
+}
+.mini-controls .main{
+  width:42px;height:42px;background:linear-gradient(135deg,#b8860b,#f0d78c);color:#1a1208;border:0;font-weight:800;
+}
+.seek{width:100%;margin-top:6px;accent-color:var(--gold)}
+.time{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+
+/* modal / admin */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.overlay.show{display:flex}
+.modal{
+  width:min(560px,100%); max-height:min(92vh,780px); overflow:auto;
+  background:#0e1524; border:1px solid var(--line); border-radius:18px; padding:18px;
+}
+.modal.wide{width:min(760px,100%)}
+.modal h3{margin-bottom:12px;font-size:1.1rem}
+.modal .row{display:grid;gap:8px;margin-bottom:10px}
+.modal .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modal label.hint{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}
+.lyrics{white-space:pre-wrap;line-height:2;color:#dbe4f5;font-size:14.5px}
+.toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
+  background:#122033;border:1px solid var(--line);padding:10px 16px;border-radius:12px;
+  font-size:13px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center;
+}
+.toast.show{display:block}
+.toast.ok{border-color:rgba(52,211,153,.4)}
+.toast.err{border-color:rgba(248,113,113,.45)}
+.pass-wrap{position:relative}
+.pass-wrap input{width:100%;padding-left:44px}
+.pass-wrap .eye{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font-size:16px;line-height:1;padding:4px;
+}
+.overlay .modal .btn{cursor:pointer}
+.modal .actions .btn{min-height:40px}
+
+.progress{
+  height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px;display:none;
+}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));}
+.admin-list{display:grid;gap:8px;margin-top:12px}
+.admin-item{
+  display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);
+}
+.hidden-tag{color:var(--danger);font-size:11px}
+.local-tag{color:var(--cyan);font-size:11px;margin-right:6px}
+.url-tag{color:var(--ok);font-size:11px;margin-right:6px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab-btn{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  padding:8px 12px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:600;
+}
+.tab-btn.active{background:rgba(212,175,55,.15);color:var(--gold2);border-color:rgba(212,175,55,.35)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.help-box{
+  background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.25);
+  border-radius:12px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.8;margin-bottom:12px;
+}
+.help-box b{color:var(--gold2)}
+.gallery-admin{display:grid;gap:8px}
+.gallery-admin-item{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:8px;border:1px solid var(--line);border-radius:10px;
+}
+.gallery-admin-item img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.gallery-admin-item input{flex:1;min-width:160px}
+
+@media(max-width:600px){
+  .mini-in{grid-template-columns:auto 1fr; gap:8px}
+  .mini-controls{grid-column:1/-1;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">استودیو <span>رضا AI</span></div>
+    <nav class="nav-links">
+      <a href="#tracks">آثار</a>
+      <a href="#about">درباره</a>
+      <a href="#gallery">گالری</a>
+      <a href="#contact">تماس</a>
+      <button type="button" class="admin-btn" id="btnAdmin">مدیریت</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" id="heroBg" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1400&q=80');background-position:center 20%"></div>
+  <div class="hero-content">
+    <h1>استودیو <em>رضا AI</em></h1>
+    <p class="tag" id="heroTag">خواننده و آهنگ‌ساز مستقل — آثار اورجینال با فضای سینمایی و احساسی</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-gold" id="btnPlayLatest">▶ پخش جدیدترین آهنگ</button>
+      <a class="btn btn-ghost" href="#tracks">مشاهده همه آثار</a>
+    </div>
+    <div class="eq paused" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section id="latest" class="wrap">
+  <div class="sec-head"><h2>جدیدترین اثر</h2><p>پخش فوری</p></div>
+  <div class="featured" id="featured"></div>
+</section>
+
+<section id="tracks" class="wrap">
+  <div class="sec-head"><h2>آثار من</h2><p id="trackCount">۰ قطعه</p></div>
+  <div class="grid" id="trackGrid"></div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="sec-head"><h2>درباره من</h2></div>
+  <div class="about">
+    <img class="avatar" id="aboutImg" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" alt="رضا AI">
+    <div>
+      <h3 style="margin-bottom:8px" id="aboutName">رضا AI</h3>
+      <p id="aboutBio">مسیر هنری من از ساخت قطعات احساسی و مینیمال شروع شد. اینجا آثار خودم را منتشر می‌کنم؛ هر قطعه با کاور، متن و امکان پخش آنلاین در دسترس شماست.</p>
+      <div class="socials" style="margin-top:14px" id="socials">
+        <a href="#" data-s="instagram" target="_blank" rel="noopener">اینستاگرام</a>
+        <a href="#" data-s="youtube" target="_blank" rel="noopener">یوتیوب</a>
+        <a href="#" data-s="telegram" target="_blank" rel="noopener">تلگرام</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="wrap">
+  <div class="sec-head"><h2>گالری</h2><p>پشت صحنه و اجرا</p></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <div class="sec-head"><h2>تماس با من</h2></div>
+  <form id="contactForm">
+    <input name="name" placeholder="نام شما" required>
+    <input name="email" type="email" placeholder="ایمیل" required>
+    <textarea name="msg" placeholder="پیام شما" required></textarea>
+    <button class="btn btn-gold" type="submit">ارسال پیام</button>
+  </form>
+  <p style="margin-top:10px;color:var(--muted);font-size:12px">برای خبرنامه، ایمیل خود را در پیام بنویسید.</p>
+</section>
+
+<footer class="foot wrap">
+  <div>© <span id="year"></span> استودیو رضا AI — همه حقوق برای هنرمند محفوظ است</div>
+</footer>
+
+<!-- sticky player -->
+<div class="mini" id="mini">
+  <div class="mini-in">
+    <img class="mini-cover" id="miniCover" alt="">
+    <div class="mini-info">
+      <b id="miniTitle">—</b>
+      <span id="miniArtist">استودیو رضا AI</span>
+      <input class="seek" id="seek" type="range" min="0" max="1000" value="0">
+      <div class="time"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+    </div>
+    <div class="mini-controls">
+      <button type="button" id="btnPrev" title="قبلی">⏮</button>
+      <button type="button" class="main" id="btnToggle">▶</button>
+      <button type="button" id="btnNext" title="بعدی">⏭</button>
+      <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" style="width:70px;accent-color:#d4af37" title="صدا">
+    </div>
+  </div>
+</div>
+
+<!-- lyrics modal -->
+<div class="overlay" id="lyricsModal">
+  <div class="modal">
+    <h3 id="lyricsTitle">متن ترانه</h3>
+    <div class="lyrics" id="lyricsBody"></div>
+    <div class="actions"><button class="btn" type="button" id="btnCloseLyrics">بستن</button></div>
+  </div>
+</div>
+
+<!-- admin login -->
+<div class="overlay" id="loginModal">
+  <div class="modal">
+    <h3>ورود به پنل مدیریت</h3>
+    <div class="row pass-wrap">
+      <input id="adminPass" type="password" placeholder="رمز عبور" autocomplete="current-password">
+      <button type="button" class="eye" id="togglePass" aria-label="نمایش رمز">👁</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" type="button" id="btnLogin">ورود</button>
+      <button class="btn" type="button" id="btnCancelLogin">انصراف</button>
+    </div>
+    <p style="margin-top:10px;font-size:12px;color:var(--muted)">رمز پیش‌فرض: <b style="color:var(--gold2)">rezaai2026</b> — حتماً از داخل پنل عوض کنید.</p>
+  </div>
+</div>
+
+<!-- admin panel -->
+<div class="overlay" id="adminModal">
+  <div class="modal wide">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0">پنل مدیریت</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-gold" type="button" id="btnSaveAll">✓ ذخیره همه</button>
+        <button class="btn" type="button" id="btnLogout">خروج</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-site">تنظیمات سایت</button>
+      <button type="button" class="tab-btn" data-tab="tab-track">آهنگ‌ها</button>
+      <button type="button" class="tab-btn" data-tab="tab-gallery">گالری</button>
+      <button type="button" class="tab-btn" data-tab="tab-backup">پشتیبان‌گیری</button>
+    </div>
+
+    <!-- TAB: SITE -->
+    <div class="tab-panel active" id="tab-site">
+      <div class="help-box">
+        اینجا نام هنری، بیوگرافی، لینک شبکه‌های اجتماعی و تصویر Hero را تنظیم کنید.
+        بعد از تغییر، روی <b>اعمال تنظیمات سایت</b> یا <b>ذخیره همه</b> بزنید.
+      </div>
+      <div class="row">
+        <label class="hint">عکس Hero (پس‌زمینه بالای صفحه)</label>
+        <input type="file" id="heroFile" accept="image/*">
+        <input id="heroPos" placeholder="نقطه تمرکز تصویر مثلاً center 25%" value="center 20%">
+      </div>
+      <div class="row">
+        <label class="hint">عکس بخش درباره من</label>
+        <input type="file" id="aboutFile" accept="image/*">
+        <input id="aboutImgUrl" placeholder="یا لینک مستقیم تصویر درباره">
+      </div>
+      <div class="row">
+        <input id="cfgName" placeholder="نام هنری">
+        <input id="cfgTag" placeholder="عنوان کوتاه زیر نام">
+        <textarea id="cfgBio" placeholder="بیوگرافی" rows="3"></textarea>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 1fr 1fr;display:grid;gap:8px">
+        <input id="cfgIg" placeholder="لینک اینستاگرام">
+        <input id="cfgYt" placeholder="لینک یوتیوب">
+        <input id="cfgTg" placeholder="لینک تلگرام">
+      </div>
+      <div class="row">
+        <div class="pass-wrap">
+          <input id="cfgPass" type="password" placeholder="رمز جدید مدیریت (اختیاری)">
+          <button type="button" class="eye" id="toggleCfgPass">👁</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="btnSaveSite">اعمال تنظیمات سایت</button>
+      </div>
+    </div>
+
+    <!-- TAB: TRACK -->
+    <div class="tab-panel" id="tab-track">
+      <div class="help-box">
+        برای اشتراک‌گذاری عمومی، <b>لینک مستقیم MP3</b> بگذارید (نه فقط آپلود محلی).<br>
+        لینک‌های Google Drive و Dropbox به‌صورت خودکار تا حد ممکن به لینک مستقیم تبدیل می‌شوند.
+      </div>
+      <h3 style="font-size:1rem;margin-bottom:8px">افزودن / ویرایش آهنگ</h3>
+      <div class="row"><input id="tTitle" placeholder="نام آهنگ"></div>
+      <div class="row" style="grid-template-columns:1fr 1fr;display:grid;gap:8px">
+        <input id="tGenre" placeholder="سبک (مثلاً پاپ)">
+        <input id="tDuration" placeholder="مدت (مثلاً 3:45)">
+      </div>
+      <div class="row"><input id="tDate" type="date"></div>
+      <div class="row"><textarea id="tLyrics" placeholder="متن کامل ترانه" rows="4"></textarea></div>
+      <div class="row"><textarea id="tDesc" placeholder="توضیحات" rows="2"></textarea></div>
+      <div class="row">
+        <label class="hint">فایل صوتی (MP3/WAV) — فقط روی همین مرورگر ذخیره می‌شود</label>
+        <input type="file" id="tAudio" accept="audio/*">
+        <input id="tAudioUrl" placeholder="یا لینک مستقیم / اشتراک‌گذاری Google Drive یا Dropbox">
+        <div class="progress" id="upProg"><i id="upBar"></i></div>
+      </div>
+      <div class="row">
+        <label class="hint">کاور</label>
+        <input type="file" id="tCover" accept="image/*">
+        <input id="tCoverUrl" placeholder="یا لینک تصویر کاور">
+      </div>
+      <div class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <label><input type="checkbox" id="tDownload"> اجازه دانلود</label>
+        <label><input type="checkbox" id="tPublished" checked> منتشر شود</label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="btnSaveTrack">ذخیره / اعمال آهنگ</button>
+        <button class="btn" type="button" id="btnClearTrackForm">پاک کردن فرم</button>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+
+    <!-- TAB: GALLERY -->
+    <div class="tab-panel" id="tab-gallery">
+      <div class="help-box">لینک تصاویر گالری را وارد کنید یا فایل آپلود کنید. ترتیب از بالا به پایین است.</div>
+      <div class="gallery-admin" id="galleryAdmin"></div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn" type="button" id="btnAddGallery">+ افزودن تصویر</button>
+        <button class="btn btn-gold" type="button" id="btnSaveGallery">ذخیره گالری</button>
+      </div>
+    </div>
+
+    <!-- TAB: BACKUP -->
+    <div class="tab-panel" id="tab-backup">
+      <div class="help-box">
+        با <b>خروجی JSON</b> می‌توانید همه تنظیمات و اطلاعات آهنگ‌ها را ذخیره کنید و روی مرورگر یا دستگاه دیگر وارد کنید.<br>
+        توجه: فایل‌های صوتی آپلودشدهٔ محلی (IndexedDB) منتقل نمی‌شوند — برای اشتراک عمومی از لینک مستقیم استفاده کنید.
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="btnExport">↓ خروجی JSON</button>
+        <label class="btn" style="cursor:pointer">
+          ↑ ورود JSON
+          <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+        </label>
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn btn-danger" type="button" id="btnResetDemo">بازگردانی داده‌های نمونه</button>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8">
+        نسخه بهبودیافته · پشتیبان‌گیری · تبدیل لینک Drive/Dropbox · مدیریت گالری · نشانگر پخش
+      </p>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+(function(){
+'use strict';
+const DB_NAME = 'rezaai_music_v2';
+const STORE = 'files';
+const KEY_META = 'rezaai_meta_v2';
+const KEY_PASS = 'rezaai_pass_v2';
+const KEY_VOL = 'rezaai_vol_v2';
+const KEY_LAST = 'rezaai_last_v2';
+
+const DEFAULT_TRACKS = [
+  {id:'t1797219589188',title:'کوچه انار',artist:'رضا AI',genre:'پاپ',date:'2026-12-14',duration:'3:00',
+   lyrics:'',desc:'',
+   cover:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80',
+   audioUrl:'https://drive.google.com/uc?export=download&id=1mfnat9nn9PZInuy3MdHVqm3XTLgAMhmN',
+   allowDownload:false, published:true, order:0}
+];
+
+let site = {
+  name:'رضا AI',
+  tag:'خواننده و آهنگ‌ساز مستقل — آثار اورجینال با فضای سینمایی و احساسی',
+  bio:'مسیر هنری من از ساخت قطعات احساسی و مینیمال شروع شد. اینجا آثار خودم را منتشر می‌کنم؛ هر قطعه با کاور، متن و امکان پخش آنلاین در دسترس شماست.',
+  hero:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1400&q=80',
+  heroPos:'center 20%',
+  aboutImg:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80',
+  socials:{instagram:'#',youtube:'#',telegram:'#'},
+  gallery:[
+    'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80',
+    'https://images.unsplash.com/photo-1514320291840-3092126d1f8d?w=500&q=80',
+    'https://images.unsplash.com/photo-1459749411175-04bf52967743?w=500&q=80',
+    'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80'
+  ]
+};
+
+let tracks = [];
+let current = -1;
+let editId = null;
+let audio = $('audio');
+
+function $(id){ return document.getElementById(id); }
+function toast(msg, type){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function closeModal(id){ const el = $(id); if(el) el.classList.remove('show'); }
+function openModal(id){ const el = $(id); if(el) el.classList.add('show'); }
+
+document.querySelectorAll('.overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if(e.target === ov) ov.classList.remove('show'); });
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.overlay.show').forEach(o => o.classList.remove('show'));
+  }
+});
+
+/* ---------- Link converters ---------- */
+function toDirectAudioUrl(url){
+  if(!url) return url;
+  url = url.trim();
+
+  // Google Drive: /file/d/FILE_ID/... or open?id=FILE_ID
+  let m = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if(m) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+  m = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+  if(m) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+  m = url.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+  if(m && url.includes('drive.google.com')) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+
+  // Dropbox: change dl=0 to dl=1 or add raw=1
+  if(url.includes('dropbox.com')){
+    url = url.replace(/([?&])dl=0/, '$1dl=1');
+    if(!/[?&]dl=/.test(url)) url += (url.includes('?') ? '&' : '?') + 'dl=1';
+    url = url.replace('www.dropbox.com', 'dl.dropboxusercontent.com');
+    return url;
+  }
+
+  return url;
+}
+
+/* ---------- Storage ---------- */
+function loadMeta(){
+  try{
+    const raw = localStorage.getItem(KEY_META);
+    if(raw){
+      const data = JSON.parse(raw);
+      if(data.site) site = {...site, ...data.site};
+      if(Array.isArray(data.tracks) && data.tracks.length) tracks = data.tracks;
+    }
+  }catch(e){}
+  if(!tracks.length) tracks = JSON.parse(JSON.stringify(DEFAULT_TRACKS));
+  if(!localStorage.getItem(KEY_PASS)) localStorage.setItem(KEY_PASS, btoa('rezaai2026'));
+}
+function saveMeta(){
+  localStorage.setItem(KEY_META, JSON.stringify({site, tracks, savedAt: new Date().toISOString()}));
+}
+
+function idbOpen(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbPut(key, blob){
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(blob, key);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function idbGet(key){
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const q = tx.objectStore(STORE).get(key);
+    q.onsuccess = () => res(q.result || null);
+    q.onerror = () => rej(q.error);
+  });
+}
+async function resolveAudioSrc(t){
+  if(t.audioKey){
+    const blob = await idbGet(t.audioKey);
+    if(blob) return URL.createObjectURL(blob);
+  }
+  return toDirectAudioUrl(t.audioUrl) || '';
+}
+
+function publishedTracks(){
+  return tracks.filter(t => t.published !== false).sort((a,b) => (a.order||0) - (b.order||0));
+}
+
+/* ---------- Render ---------- */
+function renderSite(){
+  $('heroBg').style.backgroundImage = `url('${site.hero}')`;
+  $('heroBg').style.backgroundPosition = site.heroPos || 'center 20%';
+  $('heroTag').textContent = site.tag;
+  document.querySelector('.brand').innerHTML = 'استودیو <span>' + esc(site.name) + '</span>';
+  document.querySelector('.hero h1').innerHTML = 'استودیو <em>' + esc(site.name) + '</em>';
+  $('aboutName').textContent = site.name;
+  $('aboutBio').textContent = site.bio;
+  $('aboutImg').src = site.aboutImg || site.hero;
+  $('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('#socials a').forEach(a => {
+    const k = a.getAttribute('data-s');
+    a.href = site.socials[k] || '#';
+  });
+  $('gallery').innerHTML = (site.gallery || []).map(u =>
+    '<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="" loading="lazy"></a>'
+  ).join('');
+}
+
+function renderTracks(){
+  const list = publishedTracks();
+  $('trackCount').textContent = list.length.toLocaleString('fa-IR') + ' قطعه';
+  if(!list.length){
+    $('trackGrid').innerHTML = '<p style="color:var(--muted)">هنوز اثری منتشر نشده.</p>';
+    $('featured').innerHTML = '';
+    return;
+  }
+  const latest = list[0];
+  const playingId = current >= 0 && list[current] ? list[current].id : null;
+
+  $('featured').innerHTML =
+    '<img src="'+latest.cover+'" alt="">'+
+    '<div>'+
+      '<div class="meta">جدید · '+(latest.genre||'')+' · '+(latest.date||'')+'</div>'+
+      '<h3>'+esc(latest.title)+'</h3>'+
+      '<p>'+esc(latest.desc||'')+'</p>'+
+      '<div class="hero-actions" style="margin-top:12px">'+
+        '<button type="button" class="btn btn-gold" data-play="'+latest.id+'">▶ پخش</button>'+
+        (latest.lyrics ? '<button type="button" class="btn" data-lyrics="'+latest.id+'">متن ترانه</button>' : '')+
+      '</div>'+
+    '</div>';
+
+  $('trackGrid').innerHTML = list.map(t => {
+    const isPlaying = playingId === t.id;
+    return '<article class="card'+(isPlaying?' playing':'')+'" id="track-'+t.id+'">'+
+      '<div class="cover"><img src="'+t.cover+'" alt="" loading="lazy">'+
+        '<button type="button" class="play-fab" data-play="'+t.id+'">'+(isPlaying && !audio.paused ? '⏸' : '▶')+'</button></div>'+
+      '<div class="card-body">'+
+        '<h3>'+esc(t.title)+'</h3>'+
+        '<div class="meta">'+esc(t.artist||site.name)+' · '+esc(t.genre||'')+'<br>'+
+          (t.date||'')+(t.duration?' · '+t.duration:'')+'</div>'+
+        '<div class="card-actions">'+
+          '<button type="button" class="chip" data-play="'+t.id+'">پخش</button>'+
+          (t.lyrics ? '<button type="button" class="chip" data-lyrics="'+t.id+'">متن</button>' : '')+
+          '<button type="button" class="chip" data-share="'+t.id+'">اشتراک</button>'+
+          (t.allowDownload ? '<a class="chip" data-dl="'+t.id+'" href="#" download>دانلود</a>' : '')+
+        '</div>'+
+      '</div></article>';
+  }).join('');
+
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => playById(b.getAttribute('data-play')));
+  document.querySelectorAll('[data-lyrics]').forEach(b => b.onclick = () => showLyrics(b.getAttribute('data-lyrics')));
+  document.querySelectorAll('[data-share]').forEach(b => b.onclick = () => shareTrack(b.getAttribute('data-share')));
+  document.querySelectorAll('[data-dl]').forEach(a => {
+    a.onclick = async e => {
+      e.preventDefault();
+      const t = tracks.find(x => x.id === a.getAttribute('data-dl'));
+      if(!t) return;
+      const src = await resolveAudioSrc(t);
+      if(!src){ toast('فایل در دسترس نیست', 'err'); return; }
+      const link = document.createElement('a');
+      link.href = src;
+      link.download = (t.title || 'track') + '.mp3';
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+  });
+}
+
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------- Player ---------- */
+async function playById(id){
+  const list = publishedTracks();
+  const idx = list.findIndex(t => t.id === id);
+  if(idx < 0) return;
+  current = idx;
+  const t = list[idx];
+  const src = await resolveAudioSrc(t);
+  if(!src){ toast('منبع صوتی پیدا نشد', 'err'); return; }
+  audio.src = src;
+  try {
+    await audio.play();
+  } catch(e){
+    toast('برای پخش، یک‌بار روی صفحه ضربه بزنید', 'err');
+  }
+  $('mini').classList.add('show');
+  $('miniCover').src = t.cover;
+  $('miniTitle').textContent = t.title;
+  $('miniArtist').textContent = t.artist || site.name;
+  $('btnToggle').textContent = '⏸';
+  $('eq').classList.remove('paused');
+  history.replaceState(null, '', '#track-' + t.id);
+  try { localStorage.setItem(KEY_LAST, t.id); } catch(e){}
+  renderTracks();
+}
+
+function showLyrics(id){
+  const t = tracks.find(x => x.id === id);
+  if(!t) return;
+  $('lyricsTitle').textContent = 'متن: ' + t.title;
+  $('lyricsBody').textContent = t.lyrics || 'متنی ثبت نشده.';
+  openModal('lyricsModal');
+}
+function shareTrack(id){
+  const url = location.origin + location.pathname + '#track-' + id;
+  if(navigator.share) navigator.share({title: 'آهنگ', url}).catch(()=>{});
+  else {
+    navigator.clipboard.writeText(url).then(() => toast('لینک کپی شد', 'ok')).catch(() => prompt('لینک:', url));
+  }
+}
+
+audio.addEventListener('timeupdate', () => {
+  if(!audio.duration) return;
+  $('seek').value = Math.floor((audio.currentTime / audio.duration) * 1000);
+  $('tCur').textContent = fmt(audio.currentTime);
+  $('tDur').textContent = fmt(audio.duration);
+});
+audio.addEventListener('ended', () => {
+  const list = publishedTracks();
+  if(current < list.length - 1) playById(list[current + 1].id);
+  else {
+    $('btnToggle').textContent = '▶';
+    $('eq').classList.add('paused');
+    renderTracks();
+  }
+});
+audio.addEventListener('play', () => {
+  $('btnToggle').textContent = '⏸';
+  $('eq').classList.remove('paused');
+  renderTracks();
+});
+audio.addEventListener('pause', () => {
+  $('btnToggle').textContent = '▶';
+  $('eq').classList.add('paused');
+  renderTracks();
+});
+$('seek').oninput = () => {
+  if(audio.duration) audio.currentTime = ($('seek').value / 1000) * audio.duration;
+};
+$('vol').oninput = () => {
+  audio.volume = +$('vol').value;
+  try { localStorage.setItem(KEY_VOL, String(audio.volume)); } catch(e){}
+};
+$('btnToggle').onclick = () => {
+  if(!audio.src){
+    const l = publishedTracks();
+    if(l[0]) playById(l[0].id);
+    return;
+  }
+  if(audio.paused) audio.play(); else audio.pause();
+};
+$('btnPrev').onclick = () => {
+  const l = publishedTracks();
+  if(current > 0) playById(l[current - 1].id);
+};
+$('btnNext').onclick = () => {
+  const l = publishedTracks();
+  if(current < l.length - 1) playById(l[current + 1].id);
+};
+$('btnPlayLatest').onclick = () => {
+  const l = publishedTracks();
+  if(l[0]) playById(l[0].id);
+};
+function fmt(s){
+  s = Math.floor(s || 0);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+document.addEventListener('keydown', e => {
+  if(e.target.matches('input,textarea')) return;
+  if(e.code === 'Space'){ e.preventDefault(); $('btnToggle').click(); }
+  if(e.code === 'ArrowRight') audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5);
+  if(e.code === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+});
+
+/* contact */
+$('contactForm').onsubmit = e => {
+  e.preventDefault();
+  toast('پیام ذخیره شد (نمونه محلی). برای دریافت واقعی، سرویس فرم وصل کنید.', 'ok');
+  e.target.reset();
+};
+
+/* ---------- Admin tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = $(btn.getAttribute('data-tab'));
+    if(panel) panel.classList.add('active');
+  };
+});
+
+/* ---------- Admin auth ---------- */
+$('btnAdmin').onclick = () => openModal('loginModal');
+$('btnLogin').onclick = () => {
+  const pass = $('adminPass').value;
+  const saved = localStorage.getItem(KEY_PASS) || btoa('rezaai2026');
+  let ok = false;
+  try { ok = (btoa(pass) === saved) || (pass === atob(saved)); }
+  catch(e){ ok = (btoa(pass) === saved); }
+  if(!ok){ toast('رمز نادرست است', 'err'); return; }
+  closeModal('loginModal');
+  $('adminPass').value = '';
+  fillAdmin();
+  openModal('adminModal');
+};
+
+function logoutAdmin(){
+  closeModal('adminModal');
+  editId = null;
+  toast('از پنل مدیریت خارج شدید');
+}
+function saveAllAdmin(){
+  $('btnSaveSite').click();
+  if(($('tTitle').value || '').trim()) $('btnSaveTrack').click();
+  else toast('تنظیمات سایت اعمال شد', 'ok');
+}
+document.addEventListener('click', e => {
+  if(e.target && (e.target.id === 'btnLogout' || e.target.id === 'btnLogout2')) logoutAdmin();
+  if(e.target && e.target.id === 'btnSaveAll') saveAllAdmin();
+});
+
+function fillAdmin(){
+  $('cfgName').value = site.name;
+  $('cfgTag').value = site.tag;
+  $('cfgBio').value = site.bio;
+  $('cfgIg').value = site.socials.instagram || '';
+  $('cfgYt').value = site.socials.youtube || '';
+  $('cfgTg').value = site.socials.telegram || '';
+  $('heroPos').value = site.heroPos || 'center 20%';
+  $('aboutImgUrl').value = (site.aboutImg && site.aboutImg.startsWith('http')) ? site.aboutImg : '';
+  renderAdminList();
+  renderGalleryAdmin();
+  editId = null;
+  clearTrackForm();
+}
+function clearTrackForm(){
+  ['tTitle','tGenre','tDuration','tLyrics','tDesc','tAudioUrl','tCoverUrl'].forEach(id => $(id).value = '');
+  $('tDate').value = '';
+  $('tDownload').checked = false;
+  $('tPublished').checked = true;
+  $('tAudio').value = '';
+  $('tCover').value = '';
+  editId = null;
+}
+$('btnClearTrackForm').onclick = () => { clearTrackForm(); toast('فرم پاک شد'); };
+
+function renderAdminList(){
+  const sorted = [...tracks].sort((a,b) => (a.order||0) - (b.order||0));
+  $('adminList').innerHTML = sorted.map(t => {
+    const srcType = t.audioKey ? '<span class="local-tag">محلی</span>' :
+      (t.audioUrl ? '<span class="url-tag">لینک</span>' : '<span class="hidden-tag">بدون صدا</span>');
+    return '<div class="admin-item"><div><b>'+esc(t.title)+'</b> '+
+      (t.published === false ? '<span class="hidden-tag">مخفی</span>' : '') + srcType +
+      '<div style="font-size:11px;color:var(--muted)">'+(t.genre||'')+' · '+(t.date||'')+'</div></div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+        '<button class="chip" type="button" data-up="'+t.id+'">↑</button>'+
+        '<button class="chip" type="button" data-down="'+t.id+'">↓</button>'+
+        '<button class="chip" type="button" data-edit="'+t.id+'">ویرایش</button>'+
+        '<button class="chip" type="button" data-del="'+t.id+'">حذف</button>'+
+      '</div></div>';
+  }).join('');
+  $('adminList').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editTrack(b.getAttribute('data-edit')));
+  $('adminList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if(!confirm('این آهنگ حذف شود؟')) return;
+    tracks = tracks.filter(t => t.id !== b.getAttribute('data-del'));
+    saveMeta(); renderAdminList(); renderTracks();
+    toast('حذف شد', 'ok');
+  });
+  $('adminList').querySelectorAll('[data-up]').forEach(b => b.onclick = () => moveTrack(b.getAttribute('data-up'), -1));
+  $('adminList').querySelectorAll('[data-down]').forEach(b => b.onclick = () => moveTrack(b.getAttribute('data-down'), 1));
+}
+function moveTrack(id, dir){
+  tracks.sort((a,b) => (a.order||0) - (b.order||0));
+  const i = tracks.findIndex(t => t.id === id);
+  const j = i + dir;
+  if(j < 0 || j >= tracks.length) return;
+  const tmp = tracks[i]; tracks[i] = tracks[j]; tracks[j] = tmp;
+  tracks.forEach((t, idx) => t.order = idx);
+  saveMeta(); renderAdminList(); renderTracks();
+}
+function editTrack(id){
+  const t = tracks.find(x => x.id === id);
+  if(!t) return;
+  editId = id;
+  $('tTitle').value = t.title || '';
+  $('tGenre').value = t.genre || '';
+  $('tDuration').value = t.duration || '';
+  $('tDate').value = t.date || '';
+  $('tLyrics').value = t.lyrics || '';
+  $('tDesc').value = t.desc || '';
+  $('tAudioUrl').value = t.audioUrl || '';
+  $('tCoverUrl').value = (t.cover && t.cover.startsWith('http')) ? t.cover : '';
+  $('tDownload').checked = !!t.allowDownload;
+  $('tPublished').checked = t.published !== false;
+  // switch to track tab
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('[data-tab="tab-track"]').classList.add('active');
+  $('tab-track').classList.add('active');
+  toast('در حال ویرایش: ' + t.title);
+}
+
+$('btnSaveSite').onclick = async () => {
+  site.name = $('cfgName').value.trim() || site.name;
+  site.tag = $('cfgTag').value.trim() || site.tag;
+  site.bio = $('cfgBio').value.trim() || site.bio;
+  site.heroPos = $('heroPos').value.trim() || 'center 20%';
+  site.socials.instagram = $('cfgIg').value.trim() || '#';
+  site.socials.youtube = $('cfgYt').value.trim() || '#';
+  site.socials.telegram = $('cfgTg').value.trim() || '#';
+
+  const f = $('heroFile').files && $('heroFile').files[0];
+  if(f){
+    site.hero = await readFile(f);
+  }
+  const af = $('aboutFile').files && $('aboutFile').files[0];
+  if(af){
+    site.aboutImg = await readFile(af);
+  } else if($('aboutImgUrl').value.trim()){
+    site.aboutImg = $('aboutImgUrl').value.trim();
+  }
+
+  const np = $('cfgPass').value;
+  if(np) localStorage.setItem(KEY_PASS, btoa(np));
+  saveMeta();
+  renderSite();
+  renderTracks();
+  toast('✓ تنظیمات سایت ذخیره شد', 'ok');
+};
+
+$('btnSaveTrack').onclick = async () => {
+  try{
+    const title = $('tTitle').value.trim();
+    if(!title){ toast('نام آهنگ لازم است', 'err'); return; }
+    const audioFile = $('tAudio').files && $('tAudio').files[0];
+    const coverFile = $('tCover').files && $('tCover').files[0];
+    let audioUrl = toDirectAudioUrl($('tAudioUrl').value.trim());
+    let cover = $('tCoverUrl').value.trim() || 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600&q=80';
+    let audioKey = null;
+
+    if(!audioFile && !audioUrl && !editId){
+      toast('فایل صوتی یا لینک مستقیم لازم است', 'err');
+      return;
+    }
+
+    if(coverFile) cover = await readFile(coverFile);
+
+    if(audioFile){
+      $('upProg').style.display = 'block';
+      let p = 0;
+      const bar = $('upBar');
+      const iv = setInterval(() => { p = Math.min(90, p + 8); bar.style.width = p + '%'; }, 80);
+      try{
+        const buf = await audioFile.arrayBuffer();
+        clearInterval(iv);
+        bar.style.width = '100%';
+        const blob = new Blob([buf], {type: audioFile.type || 'audio/mpeg'});
+        audioKey = 'audio_' + Date.now();
+        await idbPut(audioKey, blob);
+      }catch(err){
+        clearInterval(iv);
+        $('upProg').style.display = 'none';
+        toast('خطا در خواندن فایل صوتی', 'err');
+        return;
+      }
+      setTimeout(() => { $('upProg').style.display = 'none'; bar.style.width = '0'; }, 400);
+    }
+
+    if(editId){
+      const t = tracks.find(x => x.id === editId);
+      if(t){
+        Object.assign(t, {
+          title,
+          genre: $('tGenre').value.trim(),
+          duration: $('tDuration').value.trim(),
+          date: $('tDate').value,
+          lyrics: $('tLyrics').value,
+          desc: $('tDesc').value,
+          allowDownload: $('tDownload').checked,
+          published: $('tPublished').checked,
+          cover,
+          audioUrl: audioUrl || t.audioUrl
+        });
+        if(audioKey) t.audioKey = audioKey;
+      }
+    } else {
+      tracks.push({
+        id: 't' + Date.now(),
+        title,
+        artist: site.name,
+        genre: $('tGenre').value.trim(),
+        duration: $('tDuration').value.trim(),
+        date: $('tDate').value || new Date().toISOString().slice(0,10),
+        lyrics: $('tLyrics').value,
+        desc: $('tDesc').value,
+        cover,
+        audioUrl,
+        audioKey,
+        allowDownload: $('tDownload').checked,
+        published: $('tPublished').checked,
+        order: tracks.length
+      });
+    }
+    saveMeta();
+    renderAdminList();
+    renderTracks();
+    clearTrackForm();
+    toast('✓ آهنگ ذخیره شد', 'ok');
+  }catch(err){
+    console.error(err);
+    toast('خطا در ذخیره: ' + (err && err.message ? err.message : 'نامشخص'), 'err');
+  }
+};
+
+function readFile(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+/* ---------- Gallery admin ---------- */
+function renderGalleryAdmin(){
+  const list = site.gallery || [];
+  $('galleryAdmin').innerHTML = list.map((u, i) =>
+    '<div class="gallery-admin-item" data-idx="'+i+'">'+
+      '<img src="'+u+'" alt="">'+
+      '<input type="text" value="'+esc(u)+'" data-gal-url>'+
+      '<button type="button" class="chip" data-gal-up>↑</button>'+
+      '<button type="button" class="chip" data-gal-down>↓</button>'+
+      '<button type="button" class="chip" data-gal-del>حذف</button>'+
+    '</div>'
+  ).join('') || '<p style="color:var(--muted);font-size:13px">گالری خالی است.</p>';
+
+  $('galleryAdmin').querySelectorAll('[data-gal-del]').forEach(btn => {
+    btn.onclick = () => {
+      const item = btn.closest('.gallery-admin-item');
+      const idx = +item.getAttribute('data-idx');
+      site.gallery.splice(idx, 1);
+      renderGalleryAdmin();
+    };
+  });
+  $('galleryAdmin').querySelectorAll('[data-gal-up]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.closest('.gallery-admin-item').getAttribute('data-idx');
+      if(idx <= 0) return;
+      const g = site.gallery;
+      [g[idx-1], g[idx]] = [g[idx], g[idx-1]];
+      renderGalleryAdmin();
+    };
+  });
+  $('galleryAdmin').querySelectorAll('[data-gal-down]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.closest('.gallery-admin-item').getAttribute('data-idx');
+      if(idx >= site.gallery.length - 1) return;
+      const g = site.gallery;
+      [g[idx], g[idx+1]] = [g[idx+1], g[idx]];
+      renderGalleryAdmin();
+    };
+  });
+}
+$('btnAddGallery').onclick = () => {
+  if(!site.gallery) site.gallery = [];
+  site.gallery.push('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80');
+  renderGalleryAdmin();
+};
+$('btnSaveGallery').onclick = () => {
+  const inputs = $('galleryAdmin').querySelectorAll('[data-gal-url]');
+  const urls = [];
+  inputs.forEach(inp => {
+    const v = inp.value.trim();
+    if(v) urls.push(v);
+  });
+  site.gallery = urls;
+  saveMeta();
+  renderSite();
+  toast('✓ گالری ذخیره شد', 'ok');
+};
+
+/* ---------- Backup ---------- */
+$('btnExport').onclick = () => {
+  const data = {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    site,
+    tracks: tracks.map(t => {
+      const copy = {...t};
+      // do not export large data URLs for covers if too big; keep as is for simplicity
+      delete copy.audioKey; // local blobs cannot be exported easily
+      return copy;
+    })
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'reza-ai-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('فایل پشتیبان دانلود شد', 'ok');
+};
+
+$('importFile').onchange = async e => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  try{
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if(!data.site || !Array.isArray(data.tracks)){
+      toast('فایل نامعتبر است', 'err');
+      return;
+    }
+    if(!confirm('داده‌های فعلی با فایل واردشده جایگزین شود؟')) return;
+    site = {...site, ...data.site};
+    tracks = data.tracks.map((t, i) => ({...t, order: t.order != null ? t.order : i}));
+    saveMeta();
+    renderSite();
+    renderTracks();
+    fillAdmin();
+    toast('✓ داده‌ها با موفقیت وارد شد', 'ok');
+  }catch(err){
+    toast('خطا در خواندن فایل JSON', 'err');
+  }
+  e.target.value = '';
+};
+
+$('btnResetDemo').onclick = () => {
+  if(!confirm('همه داده‌ها به حالت نمونه اولیه برگردد؟')) return;
+  tracks = JSON.parse(JSON.stringify(DEFAULT_TRACKS));
+  site = {
+    name:'رضا AI',
+    tag:'خواننده و آهنگ‌ساز مستقل — آثار اورجینال با فضای سینمایی و احساسی',
+    bio:'مسیر هنری من از ساخت قطعات احساسی و مینیمال شروع شد. اینجا آثار خودم را منتشر می‌کنم؛ هر قطعه با کاور، متن و امکان پخش آنلاین در دسترس شماست.',
+    hero:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1400&q=80',
+    heroPos:'center 20%',
+    aboutImg:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80',
+    socials:{instagram:'#',youtube:'#',telegram:'#'},
+    gallery:[
+      'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80',
+      'https://images.unsplash.com/photo-1514320291840-3092126d1f8d?w=500&q=80',
+      'https://images.unsplash.com/photo-1459749411175-04bf52967743?w=500&q=80',
+      'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80'
+    ]
+  };
+  saveMeta();
+  renderSite();
+  renderTracks();
+  fillAdmin();
+  toast('داده‌های نمونه بازگردانی شد', 'ok');
+};
+
+/* deep link + restore volume / last track */
+function bootHash(){
+  const m = location.hash.match(/track-(.+)/);
+  if(m){
+    const t = publishedTracks().find(x => x.id === m[1]);
+    // just highlight via render
+  }
+}
+
+const btnCloseLyrics = $('btnCloseLyrics');
+if(btnCloseLyrics) btnCloseLyrics.onclick = () => closeModal('lyricsModal');
+const btnCancelLogin = $('btnCancelLogin');
+if(btnCancelLogin) btnCancelLogin.onclick = () => closeModal('loginModal');
+
+function bindEye(btnId, inputId){
+  const b = $(btnId), inp = $(inputId);
+  if(!b || !inp) return;
+  b.onclick = () => {
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    b.textContent = show ? '🙈' : '👁';
+  };
+}
+bindEye('togglePass', 'adminPass');
+bindEye('toggleCfgPass', 'cfgPass');
+
+/* init */
+loadMeta();
+renderSite();
+renderTracks();
+bootHash();
+
+try {
+  const vol = parseFloat(localStorage.getItem(KEY_VOL));
+  if(!isNaN(vol)){ audio.volume = vol; $('vol').value = vol; }
+  else audio.volume = 0.9;
+} catch(e){ audio.volume = 0.9; }
+
+})();
+</script>
+</body>
+</html>
